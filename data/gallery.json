@@ -1,0 +1,87 @@
+{
+  "years": [
+    {
+      "id": "2020",
+      "year": 2020,
+      "title": "Born",
+      "subtitle": "A star was born ✨",
+      "images": [
+        { "src": "assets/img/2020/1-20.jpeg", "alt": "Ariba in 2020" },
+        { "src": "assets/img/2020/2-20.jpeg", "alt": "Ariba in 2020" }
+      ]
+    },
+    {
+      "id": "2021",
+      "year": 2021,
+      "title": "One Year Old",
+      "subtitle": "First steps, first words 👣",
+      "images": [
+        { "src": "assets/img/2021/1-21.jpeg", "alt": "Ariba in 2021" },
+        { "src": "assets/img/2021/2-21.jpeg", "alt": "Ariba in 2021" },
+        { "src": "assets/img/2021/3-21.jpeg", "alt": "Ariba in 2021" }
+      ]
+    },
+    {
+      "id": "2022",
+      "year": 2022,
+      "title": "Two Years Old",
+      "subtitle": "Curious and full of wonder 🌸",
+      "images": [
+        { "src": "assets/img/2022/1-22.jpeg", "alt": "Ariba in 2022" },
+        { "src": "assets/img/2022/2-22.jpeg", "alt": "Ariba in 2022" },
+        { "src": "assets/img/2022/3-22.jpeg", "alt": "Ariba in 2022" },
+        { "src": "assets/img/2022/4-22.jpeg", "alt": "Ariba in 2022" },
+        { "src": "assets/img/2022/5-22.jpeg", "alt": "Ariba in 2022" },
+        { "src": "assets/img/2022/6-22.jpeg", "alt": "Ariba in 2022" }
+      ]
+    },
+    {
+      "id": "2023",
+      "year": 2023,
+      "title": "Three Years Old",
+      "subtitle": "Growing so fast 🌈",
+      "images": [
+        { "src": "assets/img/2023/1-23.jpeg", "alt": "Ariba in 2023" },
+        { "src": "assets/img/2023/2-23.jpeg", "alt": "Ariba in 2023" },
+        { "src": "assets/img/2023/3-23.jpeg", "alt": "Ariba in 2023" }
+      ]
+    },
+    {
+      "id": "2024",
+      "year": 2024,
+      "title": "Four Years Old",
+      "subtitle": "Adventures everywhere 🦋",
+      "images": [
+        { "src": "assets/img/2024/1-24.jpeg", "alt": "Ariba in 2024" },
+        { "src": "assets/img/2024/2-24.jpeg", "alt": "Ariba in 2024" },
+        { "src": "assets/img/2024/3-24.jpeg", "alt": "Ariba in 2024" }
+      ]
+    },
+    {
+      "id": "2025",
+      "year": 2025,
+      "title": "Five Years Old",
+      "subtitle": "Pure sunshine and joy ☀️",
+      "images": [
+        { "src": "assets/img/2025/1-25.jpg", "alt": "Ariba in 2025" },
+        { "src": "assets/img/2025/2-25.jpg", "alt": "Ariba in 2025" },
+        { "src": "assets/img/2025/3-25.jpg", "alt": "Ariba in 2025" },
+        { "src": "assets/img/2025/4-25.jpg", "alt": "Ariba in 2025" },
+        { "src": "assets/img/2025/5-25.jpeg", "alt": "Ariba in 2025" }
+      ]
+    },
+    {
+      "id": "2026",
+      "year": 2026,
+      "title": "Six Years Old",
+      "subtitle": "Today is your magical day 🎂",
+      "images": [
+        { "src": "assets/img/2026/1-26.jpeg", "alt": "Ariba in 2026" },
+        { "src": "assets/img/2026/2-26.jpeg", "alt": "Ariba in 2026" },
+        { "src": "assets/img/2026/3-26.jpeg", "alt": "Ariba in 2026" },
+        { "src": "assets/img/2026/4-26.jpg", "alt": "Ariba in 2026" },
+        { "src": "assets/img/2026/5-26.jpg", "alt": "Ariba in 2026" }
+      ]
+    }
+  ]
+}

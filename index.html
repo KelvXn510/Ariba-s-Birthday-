@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Happy 6th Birthday Ariba! A magical, animated birthday celebration website filled with love, memories, and joy.">
+  <meta name="theme-color" content="#FF6BB5">
+  <meta property="og:title" content="Happy 6th Birthday, Ariba! 🎂✨">
+  <meta property="og:description" content="A magical birthday celebration just for you!">
+  <title>Happy 6th Birthday, Ariba! 🎂✨</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       BACKGROUND ELEMENTS (global)
+  ════════════════════════════════════════════ -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <div id="celebration-overlay" aria-hidden="true" style="display:none;"></div>
+  <div class="page-transition" id="page-transition" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Audio (optional real file) -->
+  <audio id="bg-audio" loop preload="none" aria-hidden="true">
+    <source src="assets/music/birthday.mp3" type="audio/mpeg">
+    <source src="assets/music/birthday.ogg" type="audio/ogg">
+  </audio>
+
+  <!-- Autoplay notice -->
+  <div id="autoplay-notice" class="autoplay-notice" style="display:none;" role="status" aria-live="polite">
+    🎵 Click to play birthday music!
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SITE HEADER
+  ════════════════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <span class="site-logo" aria-label="Ariba's Birthday">🎀 Ariba</span>
+  </header>
+
+  <!-- Admin button (top-right, subtle) -->
+  <button id="admin-btn" aria-label="Open admin panel" title="Admin Panel">
+    ⚙️ Admin
+  </button>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1: COUNTDOWN
+  ════════════════════════════════════════════ -->
+  <section id="countdown-section" aria-label="Birthday countdown">
+    <div class="countdown-bg-gradient" aria-hidden="true"></div>
+
+    <!-- Stars -->
+    <div class="star-field" aria-hidden="true"></div>
+
+    <!-- Balloons -->
+    <div class="balloon-container" aria-hidden="true"></div>
+
+    <!-- Glow orbs -->
+    <div class="glow-orb" style="width:400px;height:400px;background:radial-gradient(circle,#C084FC,transparent);top:-100px;left:-100px;animation-duration:8s;" aria-hidden="true"></div>
+    <div class="glow-orb" style="width:300px;height:300px;background:radial-gradient(circle,#FF6BB5,transparent);bottom:-80px;right:-60px;animation-duration:10s;animation-delay:-4s;" aria-hidden="true"></div>
+
+    <!-- Content -->
+    <div class="countdown-content">
+      <span class="countdown-emoji" aria-hidden="true">🎂</span>
+
+      <p class="countdown-pretitle">A Magical Countdown To</p>
+
+      <h1 class="countdown-main-title">
+        Ariba's 6th Birthday!
+      </h1>
+
+      <p class="countdown-subtitle">
+        ✨ Something magical is about to happen on <strong>June 21st</strong> ✨
+      </p>
+
+      <!-- Timer -->
+      <div class="timer-display" role="timer" aria-live="polite" aria-label="Birthday countdown timer">
+        <div class="timer-unit">
+          <div class="timer-box">
+            <span class="timer-number" id="cd-days">00</span>
+            <span class="timer-label">Days</span>
+          </div>
+        </div>
+
+        <span class="timer-separator" aria-hidden="true">:</span>
+
+        <div class="timer-unit">
+          <div class="timer-box">
+            <span class="timer-number" id="cd-hours">00</span>
+            <span class="timer-label">Hours</span>
+          </div>
+        </div>
+
+        <span class="timer-separator" aria-hidden="true">:</span>
+
+        <div class="timer-unit">
+          <div class="timer-box">
+            <span class="timer-number" id="cd-minutes">00</span>
+            <span class="timer-label">Minutes</span>
+          </div>
+        </div>
+
+        <span class="timer-separator" aria-hidden="true">:</span>
+
+        <div class="timer-unit">
+          <div class="timer-box">
+            <span class="timer-number" id="cd-seconds">00</span>
+            <span class="timer-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="countdown-footer">
+        <p class="countdown-date-label">
+          Counting down to <span>June 21, 2026 — Midnight 🌙</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2: BIRTHDAY REVEAL
+  ════════════════════════════════════════════ -->
+  <section id="birthday-section" aria-label="Birthday celebration" style="display:none;">
+
+    <!-- Glow orbs -->
+    <div class="glow-orb" style="width:500px;height:500px;background:radial-gradient(circle,#FF6BB5,transparent);top:0;left:50%;transform:translateX(-50%);animation-duration:9s;" aria-hidden="true"></div>
+
+    <div class="birthday-hero">
+      <!-- Badge -->
+      <div class="birthday-badge" role="note">
+        <span>🎀</span>
+        <span>June 21, 2026</span>
+        <span>🎀</span>
+      </div>
+
+      <!-- Main heading -->
+      <h2 class="birthday-main-heading" id="birthday-heading">
+        Happy 6th Birthday,<br>Ariba! 🎂✨
+      </h2>
+
+      <div class="birthday-cake-row" aria-hidden="true">🎂🎈🎉🎊🎁🌟🎈🎂</div>
+
+      <!-- Message Card -->
+      <div class="message-card reveal" role="article" aria-label="Birthday message">
+        <div id="birthday-message">
+          <p class="message-text">
+            <span class="message-typed"></span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll arrow -->
+    <div style="text-align:center;margin-top:2rem;" class="reveal">
+      <a href="#memory-section" style="
+        display:inline-flex;align-items:center;gap:0.5rem;
+        font-family:'Quicksand',sans-serif;font-size:0.95rem;font-weight:600;
+        color:var(--text-muted);text-decoration:none;
+        padding:0.8rem 1.8rem;border-radius:99px;
+        border:1px solid var(--glass-border);
+        background:var(--glass-bg);backdrop-filter:blur(10px);
+        transition:color 0.2s,border-color 0.2s;
+      "
+      onmouseover="this.style.color='var(--pink)';this.style.borderColor='rgba(255,107,181,0.4)'"
+      onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--glass-border)'">
+        📸 Memory Lane &darr;
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3: MEMORY LANE
+  ════════════════════════════════════════════ -->
+  <section id="memory-section" aria-label="Memory lane gallery">
+    <div class="section-header reveal">
+      <span class="section-pretitle">A Walk Through Time</span>
+      <h2 class="section-title">Ariba's Memory Lane 📸</h2>
+      <p class="section-subtitle">From the very first day to today — every moment treasured</p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline" id="timeline-container" role="list" aria-label="Yearly memory timeline">
+      <!-- Rendered by gallery.js -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LIGHTBOX
+  ════════════════════════════════════════════ -->
+  <div id="lightbox" role="dialog" aria-label="Image viewer" aria-modal="true">
+    <button class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close image viewer">✕</button>
+    <button class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous image">❮</button>
+    <button class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next image">❯</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" alt="Memory photo" src="">
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MUSIC PLAYER (fixed bottom-right)
+  ════════════════════════════════════════════ -->
+  <div id="music-player" role="complementary" aria-label="Music player">
+    <!-- Panel -->
+    <div id="music-panel" class="music-panel" role="group" aria-label="Music controls">
+      <p class="music-title">🎵 Birthday Melody</p>
+      <div class="music-controls">
+        <button id="music-mute-btn" class="music-btn" aria-label="Mute">🔊</button>
+        <button id="music-play-btn" class="music-btn" aria-label="Play/pause">
+          <span id="music-play-icon">▶</span>
+        </button>
+      </div>
+      <input
+        id="volume-slider"
+        class="volume-slider"
+        type="range"
+        min="0" max="1" step="0.05" value="0.5"
+        aria-label="Volume control">
+    </div>
+
+    <!-- Toggle button -->
+    <button id="music-toggle" class="music-toggle-btn" aria-label="Open music player" aria-expanded="false">
+      🎵
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       ADMIN: PASSWORD MODAL
+  ════════════════════════════════════════════ -->
+  <div id="password-overlay" class="modal-overlay" role="dialog" aria-label="Admin login" aria-modal="true">
+    <div class="password-modal">
+      <button class="modal-close-btn" id="close-password-modal" aria-label="Close">✕</button>
+      <span class="modal-emoji">🔐</span>
+      <h2 class="modal-title">Admin Panel</h2>
+      <p class="modal-subtitle">Enter password to continue</p>
+
+      <div id="admin-error" class="error-msg" role="alert"></div>
+
+      <div class="input-group">
+        <span class="input-icon">🔑</span>
+        <input
+          id="admin-password"
+          type="password"
+          placeholder="Enter password..."
+          autocomplete="current-password"
+          aria-label="Admin password">
+        <button class="toggle-pw" id="toggle-pw" aria-label="Toggle password visibility">👁️</button>
+      </div>
+
+      <button id="admin-submit" class="btn-primary">
+        Unlock Dashboard ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       ADMIN: DASHBOARD
+  ════════════════════════════════════════════ -->
+  <div id="dashboard-overlay" class="modal-overlay" role="dialog" aria-label="Admin dashboard" aria-modal="true">
+    <div id="admin-dashboard">
+      <div class="admin-header">
+        <h2 class="admin-header-title">🎀 Gallery Admin</h2>
+        <button class="modal-close-btn" id="close-dashboard" aria-label="Close dashboard" style="position:static;">✕</button>
+      </div>
+
+      <div class="admin-body">
+        <!-- Toolbar -->
+        <div class="admin-toolbar">
+          <button class="btn-sm" id="add-year-btn">+ Add Year</button>
+          <button class="btn-sm secondary" id="export-json-btn">⬇ Export JSON</button>
+        </div>
+
+        <!-- Add Year Form -->
+        <div id="add-year-form" class="add-year-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-year-num">Year</label>
+              <input id="new-year-num" type="number" placeholder="e.g. 2027" min="2020" max="2100">
+            </div>
+            <div class="form-group">
+              <label for="new-year-title">Title</label>
+              <input id="new-year-title" type="text" placeholder="e.g. Seven Years Old">
+            </div>
+            <div class="form-group">
+              <label for="new-year-subtitle">Subtitle</label>
+              <input id="new-year-subtitle" type="text" placeholder="e.g. Growing so fast 🌸">
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.8rem;">
+            <button class="btn-sm" id="save-year-btn">Save Year ✓</button>
+            <button class="btn-sm secondary" id="cancel-year-btn">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Years Container -->
+        <div id="admin-years-container" aria-label="Gallery years">
+          <!-- Rendered by admin.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <p>
+      Made with <span class="footer-heart">❤️</span> for
+      <span class="footer-name">Ariba</span>
+      &nbsp;•&nbsp; Happy 6th Birthday! 🎂
+    </p>
+    <p style="margin-top:0.5rem;font-size:0.8rem;opacity:0.5;">
+      © 2026 — A gift from the family
+    </p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS (order matters)
+  ════════════════════════════════════════════ -->
+  <script src="js/animations.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/countdown.js"></script>
+
+  <script>
+    /* ── Lightbox buttons are handled in gallery.js now ── */
+
+    /* ── Music toggle aria state ── */
+    const musicToggle = document.getElementById('music-toggle');
+    const musicPanel  = document.getElementById('music-panel');
+    if (musicToggle && musicPanel) {
+      musicToggle.addEventListener('click', () => {
+        musicToggle.setAttribute('aria-expanded', musicPanel.classList.contains('open'));
+      });
+    }
+
+    /* ── DEV MODE: Uncomment to test birthday immediately ──
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const cs = document.getElementById('countdown-section');
+        if (cs) cs.style.display = 'none';
+        window.triggerCelebration && window.triggerCelebration();
+      }, 500);
+    });
+    */
+  </script>
+</body>
+</html>
